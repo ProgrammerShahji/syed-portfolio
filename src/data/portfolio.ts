@@ -24,11 +24,11 @@ export const projects: Project[] = [
     // Screenshot of the live homepage (hero section). Tip: save your own screenshot to /public/projects/style-center.png and use "/projects/style-center.png" instead.
     image: "/projects/thestylecenter.png",
     heroImage: "/projects/thestylecenter.png",
-    gallery: [
-      "https://thestylecenter.shop/wp-content/uploads/2025/11/3-Piece-Suits.png",
-      "https://thestylecenter.shop/wp-content/uploads/2025/11/Abaya.png",
-      "https://thestylecenter.shop/wp-content/uploads/2025/11/shawls.png",
-    ],
+    // gallery: [
+    //   "https://thestylecenter.shop/wp-content/uploads/2025/11/3-Piece-Suits.png",
+    //   "https://thestylecenter.shop/wp-content/uploads/2025/11/Abaya.png",
+    //   "https://thestylecenter.shop/wp-content/uploads/2025/11/shawls.png",
+    // ],
     overview: "Style Center is a WooCommerce fashion store built on WordPress for a clothing shop in Karachi. The homepage opens with a full-width hero slider promoting the 3-piece suit, shawl and winter sale collections, followed by trending products, category tiles and top picks. Shoppers can browse by category from a mega menu, preview products with quick view, save items to a wishlist, compare products, choose variants such as size and colour, and order through the cart, Cash on Delivery or WhatsApp.",
     features: [
       "Hero slider with campaign banners and Shop Now links",
