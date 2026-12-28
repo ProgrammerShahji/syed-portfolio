@@ -13,6 +13,7 @@ export default function HeroShowcase({ items }: { items: Project[] }) {
   const [hidden, setHidden] = useState(false);
   const [reduced, setReduced] = useState(false);
 
+  const containerRef = useRef<HTMLDivElement>(null);
   const barRef = useRef<HTMLDivElement>(null);
   const elapsedRef = useRef(0);
   const lastRef = useRef<number | null>(null);
@@ -34,11 +35,17 @@ export default function HeroShowcase({ items }: { items: Project[] }) {
     };
   }, []);
 
-  // Reset progress bar whenever the active slide changes
+  // Reset progress bar on slide change and clear stuck focus if a button unmounted
   useEffect(() => {
     elapsedRef.current = 0;
     lastRef.current = null;
     if (barRef.current) barRef.current.style.transform = "scaleX(0)";
+    if (
+      containerRef.current &&
+      !containerRef.current.contains(document.activeElement)
+    ) {
+      setFocused(false);
+    }
   }, [active]);
 
   // Smooth 60fps progress loop that pauses cleanly in place
@@ -84,10 +91,15 @@ export default function HeroShowcase({ items }: { items: Project[] }) {
 
   return (
     <div
+      ref={containerRef}
       className="space-y-4"
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}
-      onFocus={() => setFocused(true)}
+      onFocus={(e) => {
+        if (e.target instanceof HTMLElement && e.target.matches(":focus-visible")) {
+          setFocused(true);
+        }
+      }}
       onBlur={(e) => {
         if (!e.currentTarget.contains(e.relatedTarget)) setFocused(false);
       }}
@@ -159,7 +171,10 @@ export default function HeroShowcase({ items }: { items: Project[] }) {
             <button
               key={`${idx}-${p.name}`}
               type="button"
-              onClick={() => setActive(idx)}
+              onClick={() => {
+                setActive(idx);
+                setFocused(false);
+              }}
               aria-label={`Show ${p.name} in featured preview`}
               className="glass hero-swap group overflow-hidden rounded-2xl p-2 text-left transition hover:border-accent/40 focus:outline-none focus-visible:border-accent"
             >
