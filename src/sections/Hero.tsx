@@ -3,6 +3,7 @@ import ArrowBox from "@/components/ArrowBox";
 import RotatingText from "@/components/RotatingText";
 import Reveal from "@/components/Reveal";
 import Roll from "@/components/Roll";
+import HeroShowcase from "@/components/HeroShowcase";
 import { site, roles, projects } from "@/data/portfolio";
 
 const iconFor = (l: string) =>
@@ -14,8 +15,6 @@ const iconFor = (l: string) =>
 
 export default function Hero() {
   const short = site.name.split(" ").slice(0, 2).join(" ");
-  const [lead, ...rest] = projects;
-  const secondary = rest.slice(0, 2);
 
   return (
     <section id="home" className="relative isolate overflow-hidden px-6 pb-20 pt-32 md:pt-40">
@@ -99,84 +98,17 @@ export default function Hero() {
         </div>
 
         <Reveal variant="right" delay={200} className="hidden lg:block">
-          <div className="space-y-4">
-            {site.heroImage ? (
-              <div className="glass overflow-hidden rounded-2xl p-2">
-                <img
-                  src={site.heroImage}
-                  alt={site.name}
-                  className="aspect-[4/5] w-full rounded-xl object-cover object-top"
-                />
-              </div>
-            ) : (
-              lead && (
-                <>
-                  <a
-                    href={lead.live ?? "#work"}
-                    target={lead.live ? "_blank" : undefined}
-                    rel={lead.live ? "noreferrer" : undefined}
-                    className="glass group block overflow-hidden rounded-2xl p-2 transition hover:border-accent/40"
-                  >
-                    <div className="relative aspect-[16/10] overflow-hidden rounded-xl">
-                      <img
-                        src={lead.image}
-                        alt={lead.name}
-                        className="size-full object-cover object-top transition duration-500 group-hover:scale-[1.03]"
-                      />
-                      <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/85 via-black/40 to-transparent p-5 text-white">
-                        <div className="flex items-end justify-between gap-4">
-                          <div>
-                            <p className="text-[11px] uppercase tracking-widest text-white/75">
-                              Featured · {lead.kind}
-                              {lead.year ? ` · ${lead.year}` : ""}
-                            </p>
-                            <p className="mt-1 font-display text-xl uppercase leading-tight">
-                              {lead.name}
-                            </p>
-                          </div>
-                          <span className="grid size-9 shrink-0 place-items-center rounded-lg bg-accent text-white transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
-                            <ArrowUpRight size={16} />
-                          </span>
-                        </div>
-                      </div>
-                    </div>
-                  </a>
-
-                  <div className="grid grid-cols-2 gap-4">
-                    {secondary.map((p) => (
-                      <a
-                        key={p.name}
-                        href={p.live ?? "#work"}
-                        target={p.live ? "_blank" : undefined}
-                        rel={p.live ? "noreferrer" : undefined}
-                        className="glass group overflow-hidden rounded-2xl p-2 transition hover:border-accent/40"
-                      >
-                        <div className="aspect-[16/10] overflow-hidden rounded-xl">
-                          <img
-                            src={p.image}
-                            alt={p.name}
-                            className="size-full object-cover object-top transition duration-500 group-hover:scale-[1.03]"
-                          />
-                        </div>
-                        <div className="flex items-center justify-between gap-2 px-1.5 pb-1 pt-2.5">
-                          <div className="min-w-0">
-                            <p className="truncate text-sm font-medium">{p.name}</p>
-                            <p className="text-[11px] uppercase tracking-wide text-muted">
-                              {p.kind}
-                            </p>
-                          </div>
-                          <ArrowUpRight
-                            size={15}
-                            className="shrink-0 text-muted transition group-hover:text-accentink"
-                          />
-                        </div>
-                      </a>
-                    ))}
-                  </div>
-                </>
-              )
-            )}
-          </div>
+          {site.heroImage ? (
+            <div className="glass overflow-hidden rounded-2xl p-2">
+              <img
+                src={site.heroImage}
+                alt={site.name}
+                className="aspect-[4/5] w-full rounded-xl object-cover object-top"
+              />
+            </div>
+          ) : (
+            <HeroShowcase items={projects} />
+          )}
         </Reveal>
       </div>
     </section>
