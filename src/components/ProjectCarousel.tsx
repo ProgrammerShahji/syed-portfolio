@@ -40,27 +40,29 @@ export default function ProjectCarousel({ list, all, onOpen }: { list: Project[]
   return (
     <div role="region" aria-roledescription="carousel" aria-label="Projects"
       onKeyDown={(e) => { if (e.key === "ArrowRight") go(1); if (e.key === "ArrowLeft") go(-1); }}>
-      <div ref={track} className="no-scrollbar -my-4 flex snap-x snap-mandatory gap-6 overflow-x-auto py-4">
+      <div ref={track} className="no-scrollbar -my-4 flex snap-x snap-mandatory items-stretch gap-6 overflow-x-auto py-4">
         {list.map((p, i) => (
-          <Reveal key={p.name} delay={(i % 3) * 90}
-            className="w-[86%] shrink-0 snap-start sm:w-[calc((100%-24px)/2)] lg:w-[calc((100%-48px)/3)]">
+          <Reveal key={p.name} delay={(i % 2) * 90}
+            className="w-[88%] shrink-0 snap-start sm:w-[72%] md:w-[calc((100%-24px)/2)]">
             <ProjectCard p={p} index={all.indexOf(p)} onOpen={() => onOpen(i)} />
           </Reveal>
         ))}
       </div>
 
-      <div className="mt-8 flex items-center justify-between gap-4">
-        <div className="flex items-center gap-2" role="tablist" aria-label="Carousel position">
-          {Array.from({ length: s.pages }).map((_, i) => (
-            <button key={i} role="tab" aria-selected={i === s.page} aria-label={`Go to slide ${i + 1}`} onClick={() => goTo(i)}
-              className={`h-2 rounded-full transition-all ${i === s.page ? "w-8 bg-accent" : "w-2 bg-line hover:bg-muted"}`} />
-          ))}
+      {s.pages > 1 && (
+        <div className="mt-8 flex items-center justify-between gap-4">
+          <div className="flex items-center gap-2" role="tablist" aria-label="Carousel position">
+            {Array.from({ length: s.pages }).map((_, i) => (
+              <button key={i} role="tab" aria-selected={i === s.page} aria-label={`Go to slide ${i + 1}`} onClick={() => goTo(i)}
+                className={`h-2 rounded-full transition-all ${i === s.page ? "w-8 bg-accent" : "w-2 bg-line hover:bg-muted"}`} />
+            ))}
+          </div>
+          <div className="flex gap-2">
+            <button className={arrow} onClick={() => go(-1)} disabled={s.start} aria-label="Previous projects"><ChevronLeft size={18} /></button>
+            <button className={arrow} onClick={() => go(1)} disabled={s.end} aria-label="Next projects"><ChevronRight size={18} /></button>
+          </div>
         </div>
-        <div className="flex gap-2">
-          <button className={arrow} onClick={() => go(-1)} disabled={s.start} aria-label="Previous projects"><ChevronLeft size={18} /></button>
-          <button className={arrow} onClick={() => go(1)} disabled={s.end} aria-label="Next projects"><ChevronRight size={18} /></button>
-        </div>
-      </div>
+      )}
     </div>
   );
 }

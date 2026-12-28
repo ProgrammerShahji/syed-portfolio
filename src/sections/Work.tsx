@@ -2,7 +2,7 @@
 import { useState } from "react";
 import SectionHeading from "@/components/SectionHeading";
 import Reveal from "@/components/Reveal";
-import ProjectCard from "@/components/ProjectCard";
+import ProjectCarousel from "@/components/ProjectCarousel";
 import ProjectModal from "@/components/ProjectModal";
 import { projects } from "@/data/portfolio";
 
@@ -12,7 +12,6 @@ export default function Work() {
   const [tab, setTab] = useState("All");
   const [open, setOpen] = useState<number | null>(null);
   const list = projects.filter((p) => tab === "All" || p.kind === tab);
-  const gridCols = list.length === 3 ? "md:grid-cols-2 lg:grid-cols-3" : "md:grid-cols-2";
 
   return (
     <section id="work" className="mx-auto max-w-6xl px-6 py-24">
@@ -46,13 +45,7 @@ export default function Work() {
         </div>
       </Reveal>
 
-      <div key={tab} className={`grid gap-6 ${gridCols}`}>
-        {list.map((p, i) => (
-          <Reveal key={p.name} delay={i * 80} className="h-full">
-            <ProjectCard p={p} index={projects.indexOf(p)} onOpen={() => setOpen(i)} />
-          </Reveal>
-        ))}
-      </div>
+      <ProjectCarousel key={tab} list={list} all={projects} onOpen={setOpen} />
 
       {open !== null && list[open] && (
         <ProjectModal list={list} index={open} onClose={() => setOpen(null)} onChange={setOpen} />

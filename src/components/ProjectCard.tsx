@@ -9,8 +9,8 @@ export default function ProjectCard({ p, index, onOpen }: { p: Project; index: n
       onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); onOpen(); } }}
       className="h-full cursor-pointer rounded-2xl">
       <Spotlight className="group flex h-full flex-col rounded-2xl border border-line bg-card transition-all duration-300 hover:-translate-y-1 hover:border-accent/50">
-        <div className="relative overflow-hidden">
-          {p.image && <img src={p.image} alt={`${p.name} preview`} loading="lazy" className="aspect-[4/3] w-full object-cover transition-transform duration-700 group-hover:scale-105" />}
+        <div className="relative overflow-hidden rounded-t-2xl">
+          {p.image && <img src={p.image} alt={`${p.name} preview`} loading="lazy" className="aspect-[16/9] w-full object-cover object-top transition-transform duration-700 group-hover:scale-105" />}
           <span className="glass absolute left-4 top-4 rounded-full px-3 py-1 text-xs">{p.kind}</span>
           <span className="absolute right-4 top-3 font-display text-4xl font-bold text-accent/50">{String(index + 1).padStart(2, "0")}</span>
         </div>
