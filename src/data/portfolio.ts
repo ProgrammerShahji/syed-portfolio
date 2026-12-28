@@ -202,12 +202,8 @@ export const skillGroups = [
     items: ["HTML", "CSS", "Tailwind CSS", "React.js", "Next.js"],
   },
   {
-    name: "Backend & Database",
-    items: ["Node.js", "Express.js", "MongoDB", "MySQL"],
-  },
-  {
-    name: "Other",
-    items: ["Python"],
+    name: "Backend & Languages",
+    items: ["Node.js", "Express.js", "MongoDB", "MySQL", "Python"],
   },
 ];
 

@@ -5,7 +5,7 @@ import Reveal from "@/components/Reveal";
 import ProjectCard from "@/components/ProjectCard";
 import type { Project } from "@/types/portfolio";
 
-const GAP = 24; // matches gap-6
+const GAP = 24;
 
 export default function ProjectCarousel({ list, all, onOpen }: { list: Project[]; all: Project[]; onOpen: (i: number) => void }) {
   const track = useRef<HTMLDivElement>(null);
@@ -35,7 +35,7 @@ export default function ProjectCarousel({ list, all, onOpen }: { list: Project[]
   const go = (dir: 1 | -1) => track.current?.scrollBy({ left: dir * step(), behavior: "smooth" });
   const goTo = (i: number) => track.current?.scrollTo({ left: i * step(), behavior: "smooth" });
 
-  const arrow = "grid size-11 place-items-center rounded-xl border border-line transition-colors enabled:hover:border-accent enabled:hover:text-accentink disabled:opacity-30";
+  const arrow = "grid size-11 place-items-center rounded-xl border border-fg/25 bg-card text-fg/90 transition-colors enabled:hover:border-accent enabled:hover:text-accentink disabled:cursor-not-allowed disabled:opacity-35";
 
   return (
     <div role="region" aria-roledescription="carousel" aria-label="Projects"
@@ -54,7 +54,7 @@ export default function ProjectCarousel({ list, all, onOpen }: { list: Project[]
           <div className="flex items-center gap-2" role="tablist" aria-label="Carousel position">
             {Array.from({ length: s.pages }).map((_, i) => (
               <button key={i} role="tab" aria-selected={i === s.page} aria-label={`Go to slide ${i + 1}`} onClick={() => goTo(i)}
-                className={`h-2 rounded-full transition-all ${i === s.page ? "w-8 bg-accent" : "w-2 bg-line hover:bg-muted"}`} />
+                className={`h-2 rounded-full transition-all ${i === s.page ? "w-8 bg-accent" : "w-2 bg-fg/25 hover:bg-muted"}`} />
             ))}
           </div>
           <div className="flex gap-2">

@@ -50,7 +50,7 @@ export default function Skills() {
         })}
       </div>
 
-      <div className="mt-10 grid gap-8 border-t border-line pt-12 sm:grid-cols-2 lg:grid-cols-4">
+      <div className="mt-10 grid gap-8 border-t border-line pt-12 sm:grid-cols-2 lg:grid-cols-3">
         {skillGroups.map((g, i) => (
           <Reveal key={g.name} delay={i * 70}>
             <h3 className="mb-3 text-xs font-medium uppercase tracking-widest text-muted">
