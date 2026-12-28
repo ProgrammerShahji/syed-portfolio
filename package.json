@@ -19,7 +19,6 @@
     "three": "^0.187.0"
   },
   "devDependencies": {
-    "@types/gsap": "^1.20.2",
     "@types/node": "^22",
     "@types/react": "^19",
     "@types/react-dom": "^19",
