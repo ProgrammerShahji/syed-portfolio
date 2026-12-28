@@ -1,14 +1,18 @@
 import SectionHeading from "@/components/SectionHeading";
 import Reveal from "@/components/Reveal";
 import Counter from "@/components/Counter";
-import { site, journey, projects, tech } from "@/data/portfolio";
+import { site, journey, tech } from "@/data/portfolio";
 
-const stats = [{ to: projects.length, suffix: "", label: "Projects built" }, { to: tech.length, suffix: "+", label: "Technologies" }, { to: 2, suffix: "", label: "Core stacks" }];
+const stats = [
+  { to: 59, suffix: "+", label: "Sites delivered" },
+  { to: tech.length, suffix: "+", label: "Technologies" },
+  { to: 2, suffix: "", label: "Core stacks" },
+];
 
 export default function About() {
   return (
     <section id="about" className="mx-auto max-w-6xl px-6 py-24">
-      <Reveal><SectionHeading num="03" label="About" eyebrow="About me" title="The developer behind the code" /></Reveal>
+      <Reveal><SectionHeading num="03" label="About" eyebrow="Background" title="How I got here" /></Reveal>
       <div className="grid gap-14 lg:grid-cols-2">
         <Reveal variant="left">
           <div className="space-y-5 text-lg leading-relaxed text-muted">{site.about.map((t) => <p key={t}>{t}</p>)}</div>

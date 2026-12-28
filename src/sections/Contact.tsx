@@ -7,7 +7,7 @@ import { site } from "@/data/portfolio";
 export default function Contact() {
   return (
     <section id="contact" className="mx-auto max-w-6xl px-6 py-24">
-      <Reveal><SectionHeading num="06" label="Contact" eyebrow="Contact" title="Let's work together" text="Have a project in mind? Send a message and I'll get back to you." /></Reveal>
+      <Reveal><SectionHeading num="06" label="Contact" eyebrow="Get in touch" title="Start a project" text="Tell me what you're building or fixing, and I'll reply with a clear next step." /></Reveal>
       <div className="grid gap-10 lg:grid-cols-[1fr_1.3fr]">
         <Reveal>
           <ul className="space-y-5">

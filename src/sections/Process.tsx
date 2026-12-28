@@ -5,7 +5,7 @@ import { process } from "@/data/portfolio";
 export default function Process() {
   return (
     <section id="process" className="mx-auto max-w-6xl px-6 py-24">
-      <Reveal><SectionHeading num="05" label="Process" eyebrow="How I work" title="A simple, clear process" /></Reveal>
+      <Reveal><SectionHeading num="05" label="Process" eyebrow="Workflow" title="From brief to launch" /></Reveal>
       <ol className="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
         {process.map((s, i) => (
           <Reveal key={s.n} delay={i * 100}>

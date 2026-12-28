@@ -1,35 +1,40 @@
 import type { Project, JourneyItem } from "@/types/portfolio";
+
 export const site = {
-  name: "Syed Sarfaraz Hussain", title: "WordPress Developer | Junior MERN Stack Developer", location: "Karachi, Pakistan",
-  intro: "I build responsive, reliable websites with WordPress and the MERN stack — clean code, dependable results.",
-  available: true, email: "syedsarfaraz046@gmail.com",
+  name: "Syed Sarfaraz Hussain",
+  title: "WordPress, Shopify & React Developer",
+  location: "Karachi, Pakistan",
+  intro:
+    "I build WooCommerce stores, Shopify storefronts, and custom React / Next.js apps for businesses in Pakistan and abroad.",
+  available: true,
+  email: "syedsarfaraz046@gmail.com",
   socials: [
-    // Apne links yahan daalein:
-    // { label: "GitHub", href: "https://github.com/username" },
-    // { label: "LinkedIn", href: "https://linkedin.com/in/username" },
+    { label: "GitHub", href: "https://github.com/ProgrammerShahji" },
+    // { label: "LinkedIn", href: "https://linkedin.com/in/your-username" },
   ] as { label: string; href: string }[],
   resume: "/resume.pdf",
-  heroImage: "", // optional: e.g. "/hero.png" (your photo or a 3D/abstract image shown behind the code card)
+  heroImage: "",
   about: [
-    "I'm a WordPress developer from Karachi with hands-on experience building responsive, user-friendly websites using WordPress, Elementor, WooCommerce, HTML, CSS and PHP.",
-    "I'm now growing into the MERN stack: React.js interfaces, REST APIs with Node and Express, authentication, and MongoDB-powered apps. I care about maintainable code and dependable web solutions.",
+    "I'm a web developer based in Karachi, mostly working on online stores and business sites with WordPress, WooCommerce, Elementor, Shopify, HTML, CSS, and PHP.",
+    "Alongside client store builds, I work with React.js, Next.js, Node.js, Express, and MongoDB for custom frontends and full-stack features.",
   ],
-  philosophy: "Maintainable code. Reliable web solutions.",
+  philosophy:
+    "If you can't easily update your own store after launch, I haven't finished the job.",
 };
+
 export const projects: Project[] = [
   {
-    name: "Style Center — Fashion Store", category: "WooCommerce Store", kind: "WordPress", year: "2025",
-    description: "A WooCommerce online store for women's fashion — 3-piece and 2-piece suits, abayas and shawls — with a sliding hero, sale badges, wishlist, compare and quick view.",
+    name: "Style Center",
+    category: "WooCommerce Store",
+    kind: "WordPress",
+    year: "2025",
+    description:
+      "Women's fashion store selling 3-piece suits, abayas, and shawls with category mega menus, wishlist, quick view, and WhatsApp/COD ordering.",
     stack: ["WordPress", "WooCommerce", "WoodMart", "Slider Revolution", "CSS"],
-    // Screenshot of the live homepage (hero section). Tip: save your own screenshot to /public/projects/style-center.png and use "/projects/style-center.png" instead.
     image: "/projects/thestylecenter.png",
     heroImage: "/projects/thestylecenter.png",
-    // gallery: [
-    //   "https://thestylecenter.shop/wp-content/uploads/2025/11/3-Piece-Suits.png",
-    //   "https://thestylecenter.shop/wp-content/uploads/2025/11/Abaya.png",
-    //   "https://thestylecenter.shop/wp-content/uploads/2025/11/shawls.png",
-    // ],
-    overview: "Style Center is a WooCommerce fashion store built on WordPress for a clothing shop in Karachi. The homepage opens with a full-width hero slider promoting the 3-piece suit, shawl and winter sale collections, followed by trending products, category tiles and top picks. Shoppers can browse by category from a mega menu, preview products with quick view, save items to a wishlist, compare products, choose variants such as size and colour, and order through the cart, Cash on Delivery or WhatsApp.",
+    overview:
+      "Built on WordPress and WooCommerce for a Karachi fashion brand. Shoppers land on seasonal campaign banners, filter quickly through a category mega menu, compare items, pick size/colour variants, and check out via Cash on Delivery or WhatsApp.",
     features: [
       "Hero slider with campaign banners and Shop Now links",
       "Category mega menu: 3-piece, 2-piece, Abaya and Shawl",
@@ -44,12 +49,17 @@ export const projects: Project[] = [
     live: "https://thestylecenter.shop/",
   },
   {
-    name: "AuHub — Clothing Store", category: "WooCommerce Store", kind: "WordPress", year: "2025",
-    description: "A WooCommerce clothing store for women's wear — casual, formal, bridal and western — built with Elementor, with sale pricing, product variants and Cash on Delivery.",
+    name: "AuHub",
+    category: "WooCommerce Store",
+    kind: "WordPress",
+    year: "2025",
+    description:
+      "Women's apparel store built with Elementor featuring seasonal collections, PKR sale pricing, order tracking, and Cash on Delivery.",
     stack: ["WordPress", "WooCommerce", "Elementor", "CSS"],
     image: "/projects/auhub.png",
     heroImage: "/projects/auhub.png",
-    overview: "AuHub is a WordPress and WooCommerce online clothing store built with Elementor. The homepage opens with a full-width Summer Collection slider and a category menu (Collection, Casual, Formal, Bridal, Western, Bottom, Nightwear, Tracksuits) with Sale, New and Trending badges, followed by Newly Released, Featured and Best Seller product sections. Shoppers can quick-view products, choose variants, see discounted prices in PKR, track their orders and pay by Cash on Delivery.",
+    overview:
+      "A WordPress and WooCommerce clothing store built with Elementor. Organizes casual, formal, bridal, and western wear under tagged categories with live stock states, order tracking, and direct WhatsApp header support.",
     features: [
       "Full-width hero slider for the Summer Collection",
       "Category menu with Sale, New and Trending badges",
@@ -64,12 +74,16 @@ export const projects: Project[] = [
     live: "https://auhub.pk/",
   },
   {
-    name: "Adamo Graphics — Custom Apparel & Print Store", category: "E-commerce Store", kind: "Shopify",
-    description: "An online store for custom racing apparel, team and business wear, print & signage and promotional products, with a mega menu, quick add, wishlist and compare.",
+    name: "Adamo Graphics",
+    category: "Custom Apparel Store",
+    kind: "Shopify",
+    description:
+      "Shopify storefront for custom racing apparel, team wear, and signage with multi-level navigation, quick add, and PayPal/Venmo checkout.",
     stack: ["Shopify", "E-commerce"],
     image: "/projects/adamo%20graphics.png",
     heroImage: "/projects/adamo%20graphics.png",
-    overview: "Adamo Graphics is an online store for custom racing apparel, team and business wear, print and signage, and promotional products. The storefront has an announcement bar, a multi-level mega menu (Racing Division, Apparel & Signage, Design & Branding), a full-width hero with Start Custom Order and Shop Racing Apparel buttons, collection tiles, and product carousels for posters, jackets, apparel and print items. Customers can search, save to a wishlist, compare, quick-view and quick-add products, and check out with PayPal or Venmo.",
+    overview:
+      "An online store covering custom racing apparel, business wear, print and signage, and promotional gear. Structured around division-based mega menus, product carousels, quick add/compare controls, and custom-order landing pages.",
     features: [
       "Announcement bar and full-width hero with custom-order call to action",
       "Multi-level mega menu across divisions and services",
@@ -84,12 +98,16 @@ export const projects: Project[] = [
     live: "https://adamographics.com/",
   },
   {
-    name: "Positivus — Digital Agency Website", category: "Agency Website", kind: "WordPress",
-    description: "A WordPress website for a digital marketing agency with a bold hero, clear calls to action, client logos and pages for services, shop, blog and contact.",
+    name: "Positivus Agency",
+    category: "Agency Website",
+    kind: "WordPress",
+    description:
+      "Multi-page WordPress agency site with consultation booking, quote requests, client logo strip, and full services navigation.",
     stack: ["WordPress", "CSS"],
     image: "/projects/positivus.png",
     heroImage: "/projects/positivus.png",
-    overview: "A WordPress website for a digital marketing agency in the Positivus style, previewed on a Pantheon development environment. The homepage opens with the headline \"Navigating the digital landscape for success\", a short description of the agency's SEO, PPC, social media and content services, and Book a consultation and Request a quote buttons, followed by a row of client logos. The navigation covers Home, Elements, Shop, Services, Blog, About us and Contact us.",
+    overview:
+      "A WordPress website for a digital marketing agency staged on Pantheon. Covers SEO, PPC, social media, and content services alongside dedicated sections for blog, shop, quotes, and consultation booking.",
     features: [
       "Bold hero with illustration and clear calls to action",
       "Request a quote and Book a consultation buttons",
@@ -100,47 +118,120 @@ export const projects: Project[] = [
     role: "WordPress developer",
     live: "https://dev-samanpk.pantheonsite.io/",
   },
-  // { name: "Freelance Services Marketplace", category: "MERN Stack — Capstone", description: "A freelance marketplace built during my Coderatory MERN training, featuring user profiles, gig listings and order management.", stack: ["React.js", "Node.js", "Express.js", "MongoDB"], kind: "MERN", year: "2025", image: "/projects/project-1.svg",
-  //   overview: "A full-stack freelance marketplace built as the capstone of my MERN training at Coderatory. Freelancers present their services as gigs, and the platform manages user profiles and orders through a REST API backed by MongoDB.",
-  //   features: ["User profiles", "Gig listings", "Order management", "REST API with Express & MongoDB", "Responsive React interface"], role: "Full-stack developer",
-  //   // live: "https://...", source: "https://github.com/...", gallery: ["/projects/p1-a.png"],
-  // },
-  // { name: "WordPress Client Websites", category: "WordPress Development", description: "Responsive client sites at Al Hannan IT Solutions: customized themes, integrated plugins, performance and mobile improvements, plus maintenance.", stack: ["WordPress", "Elementor", "HTML", "CSS"], kind: "WordPress", year: "2024", image: "/projects/project-2.svg",
-  //   overview: "Responsive websites delivered for clients during my time at Al Hannan IT Solutions. I customized themes, integrated plugins, improved performance and mobile behaviour, and handled ongoing maintenance.",
-  //   features: ["Customized themes", "Plugin integration", "Performance improvements", "Mobile responsiveness", "Ongoing maintenance"], role: "WordPress developer",
-  //   // live: "https://...", gallery: ["/projects/p2-a.png"],
-  // },
-  // { name: "Auth & CRUD Builds", category: "Practice Projects", description: "React interfaces using components, hooks and state, backed by Express APIs with authentication and CRUD functionality.", stack: ["React.js", "Express.js", "MongoDB"], kind: "MERN", year: "2025", image: "/projects/project-3.svg",
-  //   overview: "A set of practice builds where I paired React interfaces with Express APIs, covering authentication and full CRUD functionality with MongoDB.",
-  //   features: ["Component-based React UI", "Hooks & state management", "Express REST APIs", "Authentication", "CRUD functionality"], role: "Full-stack developer",
-  //   // live: "https://...", source: "https://github.com/...",
-  // },
 ];
+
 export const journey: JourneyItem[] = [
-  { when: "09/2024 – 11/2024", title: "WordPress Developer", org: "Al Hannan IT Solutions", place: "Karachi", detail: "Built and customized client websites, themes and plugins; improved usability, performance and mobile responsiveness." },
-  { when: "05/2025 – 07/2025", title: "MERN Stack Development Training", org: "Coderatory", place: "Karachi", detail: "Practical training in MongoDB, Express, React and Node; built APIs, auth and a marketplace capstone." },
-  { when: "10/2022 – 08/2025", title: "Diploma in Software Engineering (DAE)", org: "Aligarh Institute of Technology", place: "Karachi", detail: "Three-year diploma in software engineering." },
-  { when: "Certification", title: "Python Essentials 1", org: "Cisco Networking Academy", place: "NetAcad", detail: "Successfully completed Python Essentials 1." },
+  {
+    when: "09/2024 – 11/2024",
+    title: "WordPress Developer",
+    org: "Al Hannan IT Solutions",
+    place: "Karachi",
+    detail:
+      "Built and customized client sites, themes, and plugins; fixed mobile layout bugs and site speed bottlenecks.",
+  },
+  {
+    when: "05/2025 – 07/2025",
+    title: "MERN Stack Development Training",
+    org: "Coderatory",
+    place: "Karachi",
+    detail:
+      "Hands-on training in MongoDB, Express, React, and Node: REST APIs, JWT auth, and a freelance marketplace capstone.",
+  },
+  {
+    when: "10/2022 – 08/2025",
+    title: "Diploma in Software Engineering (DAE)",
+    org: "Aligarh Institute of Technology",
+    place: "Karachi",
+    detail: "Three-year software engineering diploma.",
+  },
+  {
+    when: "Certification",
+    title: "Python Essentials 1",
+    org: "Cisco Networking Academy",
+    place: "NetAcad",
+    detail: "Completed foundational Python programming coursework.",
+  },
 ];
-export const roles = ["WordPress Developer", "MERN Stack Developer", "React.js Builder"];
+
+export const roles = [
+  "WordPress & WooCommerce Dev",
+  "Shopify Storefront Builder",
+  "React & Next.js Developer",
+];
+
 export const capabilities = [
-  { icon: "layers", title: "WordPress Development", text: "Custom, fast and easy-to-manage WordPress websites for businesses." },
-  { icon: "puzzle", title: "Theme & Plugin Customization", text: "Tailoring themes and integrating plugins to match your exact needs." },
-  { icon: "cart", title: "WooCommerce & Elementor", text: "Online stores and visual page building with a polished finish." },
-  { icon: "phone", title: "Responsive Web Design", text: "Layouts that look and work great on every screen size." },
-  { icon: "code", title: "React.js Interfaces", text: "Component-based UIs using hooks and clean state management." },
-  { icon: "server", title: "REST APIs & Authentication", text: "Node and Express backends with auth, CRUD and MongoDB." },
+  {
+    icon: "layers",
+    title: "WordPress Sites",
+    text: "Custom business websites and edits you can manage yourself without touching code.",
+  },
+  {
+    icon: "cart",
+    title: "WooCommerce & Shopify",
+    text: "Full online stores with variants, COD, WhatsApp ordering, and clean checkout flows.",
+  },
+  {
+    icon: "puzzle",
+    title: "Theme & Plugin Work",
+    text: "Custom layouts, Elementor/WoodMart tweaks, and fixing slow or broken plugins.",
+  },
+  {
+    icon: "phone",
+    title: "Mobile & Speed Fixes",
+    text: "Cleaning up spacing, responsive layouts, and page weight on real phones.",
+  },
+  {
+    icon: "code",
+    title: "React & Next.js UI",
+    text: "Fast component-based frontends, landing pages, and portfolio builds.",
+  },
+  {
+    icon: "server",
+    title: "REST APIs & Auth",
+    text: "Node and Express endpoints with JWT authentication, CRUD, and MongoDB.",
+  },
 ];
+
 export const skillGroups = [
-  { name: "CMS & Backend PHP", items: ["WordPress", "Elementor", "WooCommerce", "PHP"] },
-  { name: "Frontend", items: ["HTML", "CSS", "Tailwind CSS", "React.js"] },
-  { name: "Backend & Database", items: ["Node.js", "Express.js", "MongoDB", "MySQL"] },
-  { name: "Other", items: ["Python"] },
+  {
+    name: "E-commerce & CMS",
+    items: ["WordPress", "WooCommerce", "Elementor", "Shopify", "PHP"],
+  },
+  {
+    name: "Frontend",
+    items: ["HTML", "CSS", "Tailwind CSS", "React.js", "Next.js"],
+  },
+  {
+    name: "Backend & Database",
+    items: ["Node.js", "Express.js", "MongoDB", "MySQL"],
+  },
+  {
+    name: "Other",
+    items: ["Python"],
+  },
 ];
+
 export const tech = skillGroups.flatMap((g) => g.items);
+
 export const process = [
-  { n: "01", title: "Discover", text: "Understand your goals, audience and requirements before writing code." },
-  { n: "02", title: "Design", text: "Plan the structure and layout so the experience feels simple and clear." },
-  { n: "03", title: "Develop", text: "Build with clean, maintainable code that is responsive and fast." },
-  { n: "04", title: "Deliver", text: "Test, polish, launch and keep supporting the site afterwards." },
+  {
+    n: "01",
+    title: "Scope",
+    text: "A quick brief covering your pages, products, payment flow, and target launch date.",
+  },
+  {
+    n: "02",
+    title: "Layout",
+    text: "Structuring the homepage, category flow, and mobile screens before building.",
+  },
+  {
+    n: "03",
+    title: "Build",
+    text: "WordPress/Shopify setup or React/Next.js code focused on speed and easy updates.",
+  },
+  {
+    n: "04",
+    title: "Launch",
+    text: "Device testing, deployment, and post-launch fixes so everything runs smoothly.",
+  },
 ];
